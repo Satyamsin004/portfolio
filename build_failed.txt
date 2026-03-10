@@ -1,0 +1,29 @@
+
+> portfolio@0.0.0 build
+> vite build
+
+[36mvite v7.3.1 [32mbuilding client environment for production...[36m[39m
+transforming...
+[32m✓[39m 1008 modules transformed.
+[31m✗[39m Build failed in 6.47s
+[31merror during build:
+[31msrc/components/SkillsGalaxy.jsx (10:13): "SiCss3" is not exported by "node_modules/react-icons/si/index.mjs", imported by "src/components/SkillsGalaxy.jsx".[31m
+file: [36mE:/coding/projects/portfolio/src/components/SkillsGalaxy.jsx:10:13[31m
+[33m
+ 8: import {
+ 9:     SiPython, SiOpenjdk, SiCplusplus, SiJavascript, SiReact,
+10:     SiHtml5, SiCss3, SiFastapi, SiMysql, SiPostgresql,
+                 ^
+11:     SiScikitlearn, SiTensorflow, SiPandas, SiNumpy,
+12:     SiGit, SiFigma, SiVisualstudiocode, SiLevelsdotfyi, SiLeetcode, SiCodereview
+[31m
+    at getRollupError (file:///E:/coding/projects/portfolio/node_modules/rollup/dist/es/shared/parseAst.js:402:41)
+    at error (file:///E:/coding/projects/portfolio/node_modules/rollup/dist/es/shared/parseAst.js:398:42)
+    at Module.error (file:///E:/coding/projects/portfolio/node_modules/rollup/dist/es/shared/node-entry.js:17040:16)
+    at Module.traceVariable (file:///E:/coding/projects/portfolio/node_modules/rollup/dist/es/shared/node-entry.js:17452:29)
+    at ModuleScope.findVariable (file:///E:/coding/projects/portfolio/node_modules/rollup/dist/es/shared/node-entry.js:15070:39)
+    at Identifier.bind (file:///E:/coding/projects/portfolio/node_modules/rollup/dist/es/shared/node-entry.js:5447:40)
+    at Property.bind (file:///E:/coding/projects/portfolio/node_modules/rollup/dist/es/shared/node-entry.js:2829:23)
+    at ObjectExpression.bind (file:///E:/coding/projects/portfolio/node_modules/rollup/dist/es/shared/node-entry.js:2825:28)
+    at VariableDeclarator.bind (file:///E:/coding/projects/portfolio/node_modules/rollup/dist/es/shared/node-entry.js:2829:23)
+    at VariableDeclaration.bind (file:///E:/coding/projects/portfolio/node_modules/rollup/dist/es/shared/node-entry.js:2825:28)[39m

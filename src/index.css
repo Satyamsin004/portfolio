@@ -1,0 +1,309 @@
+@import "tailwindcss";
+
+/* ============================================
+   Custom Theme — Dark Futuristic Portfolio
+   ============================================ */
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-primary: var(--primary);
+  --color-primary-light: var(--primary-light);
+  --color-primary-dark: var(--primary-dark);
+  --color-accent: var(--accent);
+  --color-accent-light: var(--accent-light);
+  --color-dark-900: var(--bg-100);
+  --color-dark-800: var(--bg-200);
+  --color-dark-700: var(--bg-300);
+  --color-text-main: var(--text-main);
+  --color-text-muted: var(--text-muted);
+  --color-glass: var(--glass-bg);
+  --color-glass-border: var(--glass-border);
+  --font-heading: "Outfit", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+:root {
+  /* Sunny Beach Day - Light Theme */
+  --primary: #f4a261;
+  /* Light Orange */
+  --primary-light: #e9c46a;
+  /* Yellowish */
+  --primary-dark: #e76f51;
+  /* Terracotta */
+  --accent: #2a9d8f;
+  /* Teal */
+  --accent-light: #48bcae;
+  --bg-100: #faf9f6;
+  --bg-200: #f1ebd9;
+  --bg-300: #e2d8c3;
+  --text-main: #264653;
+  /* Dark Teal */
+  --text-muted: #57707a;
+  --glass-bg: rgba(255, 255, 255, 0.75);
+  --glass-border: rgba(38, 70, 83, 0.08);
+}
+
+.dark {
+  /* Sunny Beach Day - Dark Theme */
+  --primary: #f4a261;
+  --primary-light: #e9c46a;
+  --primary-dark: #e76f51;
+  --accent: #2a9d8f;
+  --accent-light: #48bcae;
+  --bg-100: #1b3039;
+  /* Deep Dark Teal Variation */
+  --bg-200: #264653;
+  /* Dark Teal */
+  --bg-300: #2f5666;
+  --text-main: #fcfdfe;
+  --text-muted: #b0c4cf;
+  --glass-bg: rgba(27, 48, 57, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.1);
+}
+
+/* ============================================
+   Base Styles
+   ============================================ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-100);
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  background-color: var(--bg-100);
+  color: var(--text-main);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Hide default cursor on desktop for custom cursor */
+@media (pointer: fine) {
+  * {
+    cursor: none !important;
+  }
+}
+
+/* ============================================
+   Scrollbar Styling
+   ============================================ */
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0a0f;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #6366f1, #06b6d4);
+  border-radius: 3px;
+}
+
+/* ============================================
+   Selection
+   ============================================ */
+
+::selection {
+  background: rgba(99, 102, 241, 0.3);
+  color: #fff;
+}
+
+/* ============================================
+   Glassmorphism Utility
+   ============================================ */
+
+.glass {
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-strong {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* ============================================
+   Neon Glow Utility
+   ============================================ */
+
+.neon-text {
+  text-shadow: 0 0 10px rgba(99, 102, 241, 0.5),
+    0 0 40px rgba(99, 102, 241, 0.3),
+    0 0 80px rgba(99, 102, 241, 0.1);
+}
+
+.neon-text-cyan {
+  text-shadow: 0 0 10px rgba(6, 182, 212, 0.5),
+    0 0 40px rgba(6, 182, 212, 0.3),
+    0 0 80px rgba(6, 182, 212, 0.1);
+}
+
+.neon-border {
+  box-shadow: 0 0 15px rgba(99, 102, 241, 0.15),
+    inset 0 0 15px rgba(99, 102, 241, 0.05);
+}
+
+/* ============================================
+   Gradient Text
+   ============================================ */
+
+.gradient-text {
+  background: linear-gradient(135deg, #00f2fe, #7c3aed, #c026d3);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-warm {
+  background: linear-gradient(135deg, #f59e0b, #ec4899, #a855f7);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ============================================
+   Section Base
+   ============================================ */
+
+.section-container {
+  max-width: 1400px;
+  /* Increased from 1200px for a more modern, expansive feel */
+  margin: 0 auto;
+  padding: 120px 32px;
+  /* Increased padding */
+  position: relative;
+}
+
+/* ============================================
+   Animated Background Gradient
+   ============================================ */
+
+@keyframes gradientShift {
+
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.animated-gradient-bg {
+  background: linear-gradient(-45deg, var(--bg-100), var(--bg-200), var(--bg-300), var(--bg-100));
+  background-size: 400% 400%;
+  animation: gradientShift 15s ease infinite;
+}
+
+/* ============================================
+   Floating Animation
+   ============================================ */
+
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes floatSlow {
+
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+
+  50% {
+    transform: translateY(-10px) rotate(3deg);
+  }
+}
+
+.float-animation {
+  animation: float 6s ease-in-out infinite;
+}
+
+.float-animation-slow {
+  animation: floatSlow 8s ease-in-out infinite;
+}
+
+/* ============================================
+   Pulse Ring
+   ============================================ */
+
+@keyframes pulseRing {
+  0% {
+    transform: scale(0.9);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+.pulse-ring::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px solid rgba(99, 102, 241, 0.4);
+  animation: pulseRing 2s ease-out infinite;
+}
+
+/* ============================================
+   Card Hover Style
+   ============================================ */
+
+.card-hover {
+  transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1),
+    box-shadow 0.4s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 60px rgba(124, 58, 237, 0.15),
+    0 0 40px rgba(0, 242, 254, 0.08);
+}
+
+/* ============================================
+   Loading Screen
+   ============================================ */
+
+@keyframes loadPulse {
+
+  0%,
+  100% {
+    opacity: 0.3;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+.load-pulse {
+  animation: loadPulse 1.5s ease-in-out infinite;
+}
